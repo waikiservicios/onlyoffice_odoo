@@ -462,7 +462,7 @@ class Onlyoffice_Connector(http.Controller):
             _logger.error("User has no read access rights to open this document")
             raise Forbidden() from e
 
-    @http.route("/onlyoffice/preview", type="http", auth="user")
+    @http.route("/onlyoffice/preview", type="http", auth="user", website=True)
     def preview(self, url, title):
         _logger.info("GET /onlyoffice/preview - url: %s, title: %s", url, title)
         docserver_url = config_utils.get_doc_server_public_url(request.env)
